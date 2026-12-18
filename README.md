@@ -7,8 +7,8 @@ Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA,
 
 | Nom | Compte GitHub | Rôle au TP1 |
 |---|---|---|
-| Prénom NOM | @compte1 | pilote |
-| Prénom NOM | @compte2 | copilote |
+| Zakaria Jafari | @compte1 | pilote |
+| M.Lakhdissi | @compte2 | copilote |
 
 ## Installer le projet
 
