@@ -46,3 +46,4 @@ class Cooperative:
 
     def __repr__(self) -> str:
         return f"Cooperative(nom={self._nom!r}, ville={self._ville!r})"
+

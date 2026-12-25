@@ -9,8 +9,10 @@ from enum import Enum
 
 from soukconnect.client import Client
 from soukconnect.exceptions import PanierVide, StockInsuffisant, TransitionInterdite
+from soukconnect.paiement import MoyenPaiement
 from soukconnect.panier import Panier
 from soukconnect.produit import Produit
+
 
 SEUIL_LIVRAISON_GRATUITE = Decimal("500")
 FRAIS_LIVRAISON = Decimal("35")
@@ -125,7 +127,15 @@ class Commande:
         self._statut = nouveau
         self._historique.append(nouveau)
 
-    def payer(self) -> None:
+    def payer(self, moyen_paiement: MoyenPaiement) -> None:
+        """Effectue le paiement puis confirme la commande."""
+        if StatutCommande.PAYEE not in TRANSITIONS[self._statut]:
+            raise TransitionInterdite(
+                f"{self._numero} : impossible de passer de "
+                f"« {self._statut.value} » à « {StatutCommande.PAYEE.value} »"
+            )
+
+        moyen_paiement.payer(self.total(), self._numero)
         self._changer_statut(StatutCommande.PAYEE)
 
     def expedier(self) -> None:
