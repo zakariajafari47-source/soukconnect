@@ -1,4 +1,3 @@
-
 """Le panier : ce que le client s'apprête à commander."""
 
 from __future__ import annotations

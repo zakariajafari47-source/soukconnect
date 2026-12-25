@@ -5,16 +5,15 @@ import pytest
 
 from soukconnect.client import Client
 from soukconnect.commande import Commande, StatutCommande
-from soukconnect.exceptions import PanierVide, StockInsuffisant, TransitionInterdite
-from soukconnect.panier import Panier
 from soukconnect.exceptions import (
     PaiementRefuse,
     PanierVide,
     StockInsuffisant,
     TransitionInterdite,
 )
-from soukconnect.produit import Produit, ProduitEnStock
 from soukconnect.paiement import PaiementLivraison, PaiementVirement
+from soukconnect.panier import Panier
+from soukconnect.produit import Produit, ProduitEnStock
 
 YOUSSEF = Client("Youssef Alaoui", "youssef@example.ma", "Casablanca")
 

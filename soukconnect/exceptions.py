@@ -5,11 +5,11 @@ plutôt qu'une erreur technique générique (ValueError).
 """
 
 
-class SoukConnectError(Exception):
+class ErreurSoukConnect(Exception):
     """Racine de toutes les erreurs métier du projet."""
 
 
-class StockInsuffisant(SoukConnectError):
+class StockInsuffisant(ErreurSoukConnect):
     """La quantité demandée dépasse le stock disponible."""
 
     def __init__(self, sku: str, demande: int, disponible: int):
@@ -21,17 +21,20 @@ class StockInsuffisant(SoukConnectError):
         self.disponible = disponible
 
 
-class QuantiteInvalide(SoukConnectError):
+class QuantiteInvalide(ErreurSoukConnect):
     """Une quantité doit être un entier strictement positif."""
 
 
-class PanierVide(SoukConnectError):
+class PanierVide(ErreurSoukConnect):
     """On ne peut pas commander un panier vide."""
 
 
-class TransitionInterdite(SoukConnectError):
+class TransitionInterdite(ErreurSoukConnect):
     """Le statut actuel de la commande n'autorise pas cette action."""
 
 
-class PaiementRefuse(SoukConnectError):
-    """Le moyen de paiement a refusé la transaction."""
+class PaiementRefuse(ErreurSoukConnect):
+    """La transaction a été refusée."""
+
+
+SoukConnectError = ErreurSoukConnect
