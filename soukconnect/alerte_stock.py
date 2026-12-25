@@ -1,6 +1,7 @@
 """US-32. Observer les ventes sans coupler la commande aux alertes."""
 
 from dataclasses import dataclass
+
 from soukconnect.commande import Commande
 from soukconnect.produit import ProduitEnStock
 
@@ -9,7 +10,7 @@ from soukconnect.produit import ProduitEnStock
 class Alerte:
     cooperative: str
     sku: str
-    stock: int
+    stock_restant: int
 
 
 class AlerteStock:

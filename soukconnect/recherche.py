@@ -1,13 +1,14 @@
 """US-33. Index inversé des noms de produits."""
 
 from collections import defaultdict
+
 from soukconnect.outils import mots_normalises, sans_accents
 from soukconnect.produit import Produit
 
 
 def _termes(texte: str) -> set[str]:
     return set(mots_normalises(texte)) - set(
-        "a au aux d de des du en et l la le les un une".split()
+        ["a", "au", "aux", "d", "de", "des", "du", "en", "et", "l", "la", "le", "les", "un", "une"]
     )
 
 
