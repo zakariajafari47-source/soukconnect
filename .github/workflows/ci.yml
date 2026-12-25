@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  qualite:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.15"]  # version minimale et version des salles
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # tout l'historique : SonarQube repère le « nouveau code »
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements.txt
+      - name: Lint et formatage
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Tests et couverture
+        run: python -m pytest --cov --cov-report=xml --cov-report=term
+      - name: Analyse SonarQube Cloud
+        if: matrix.python-version == '3.15' && github.event_name == 'push' && vars.SONAR_ENABLED == 'true'
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: -Dsonar.qualitygate.wait=true
+        uses: SonarSource/sonarqube-scan-action@v8
