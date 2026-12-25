@@ -1,0 +1,17 @@
+[1er ] Combien de jours pour recevoir mon colis ?  →  livraison.md › Délais de livraison
+[1er ] La livraison est-elle gratuite ?  →  livraison.md › Frais de livraison
+[1er ] Comment suivre mon colis ?  →  livraison.md › Suivi du colis
+[1er ] Livrez-vous à l'étranger ?  →  livraison.md › Livraison à l'étranger
+[1er ] Puis-je retourner un tapis sur mesure ?  →  retours.md › Articles qui ne peuvent pas être retournés
+[1er ] Combien de jours ai-je pour renvoyer un article ?  →  retours.md › Retourner un article
+[1er ] Quel est le délai de remboursement ?  →  retours.md › Remboursement
+[1er ] Mon tajine est arrivé cassé, que faire ?  →  retours.md › Article abîmé à la réception
+[1er ] Puis-je payer en espèces à la livraison ?  →  paiement.md › Moyens de paiement acceptés
+[1er ] Mon numéro de carte est-il conservé ?  →  paiement.md › Sécurité du paiement par carte
+[1er ] Quelle référence indiquer sur mon virement ?  →  paiement.md › Paiement par virement
+[1er ] Comment utiliser un code promo ?  →  paiement.md › Codes promo
+[1er ] Quelle commission prend la plateforme ?  →  cooperatives.md › Commerce équitable
+[1er ] Comment contacter une coopérative ?  →  cooperatives.md › Contacter une coopérative
+[1er ] Puis-je retourner une création personnalisée ?  →  retours.md › Articles qui ne peuvent pas être retournés
+
+hit@1 = 100%   hit@3 = 100%   (15 cas)

@@ -15,3 +15,16 @@ Prompt utilisé : « Modélise les produits et les paiements de SoukConnect en P
 Dans le code examiné, je n'ai pas trouvé d'héritage sur quatre niveaux ni de classe fourre-tout `GestionnaireBoutique`. Les prix des produits, lignes de commande et totaux utilisent `Decimal`, pas `float`. Les propriétés sont principalement en lecture seule ; les propriétés modifiables de `Produit` valident le nom et le prix au lieu d'ajouter des accesseurs sans comportement. Les noms métier (`Produit`, `Commande`, `LigneCommande`, etc.) sont précis. Les quelques tests `isinstance` servent à valider des types ou l'égalité d'objets, et non à remplacer le polymorphisme d'une sélection de comportements.
 
 Le manque concret est le paiement : `Commande.payer()` ne fait que changer le statut de la commande. Il n'existe pas d'objet paiement, de moyen de paiement, ni de résultat ou référence de transaction. J'aurais modélisé un `Paiement` lié à une commande, avec montant et statut explicites, et fait évoluer la commande uniquement après confirmation du paiement. Si plusieurs moyens de paiement sont prévus, j'utiliserais un contrat commun et leur polymorphisme plutôt qu'une chaîne de `if isinstance(...)`. Je garderais les classes ciblées et les prix en `Decimal`, sans introduire de hiérarchie ou de gestionnaire générique sans besoin métier.
+
+## Intégration locale du 25 décembre 2026
+
+Demande initiale résumée : réaliser les TP SoukConnect sur le poste et documenter les opérations. L’utilisateur a demandé de garder le résultat local. Codex a produit du code fonctionnel en plus des squelettes. Cette contribution dépasse une simple relecture et doit être discutée avec l’enseignant avant remise.
+
+| TP | Outil et tâche | Élément retenu | Ajustement ou limite | Vérification |
+|---|---|---|---|---|
+| 1–2 | Codex, diagnostic | Copie isolée du dépôt et du brouillon | Aucun écrasement du dossier initial | Historique Git, test initial |
+| 3 | Codex, intégration métier | Produits, stratégies, reçus | Remplacement des signatures incompatibles avec le support | 83 tests et démo |
+| 4–5 | Codex, structures et mesures | Files, arbres et mesures réelles | Aucune prédiction personnelle rédigée à rebours | 133 tests, CSV et courbe |
+| 6 | Codex, qualité | Fixtures, doublures et CI | Kata individuel sans IA laissé à réaliser | 139 tests à cette étape |
+| 7 | Codex, implémentation et revue | US-32 et US-33, exercice de conflit | Pas de relecteur humain simulé | Tests d’acceptation et intégration |
+| 8 | Codex, API et évaluation | Routes, interface du support, FAQ et rapport | Correction du nom stock_restant et des deux passages mal classés | 180 tests, achat fictif et 15 questions |
