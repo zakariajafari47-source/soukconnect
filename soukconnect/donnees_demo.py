@@ -91,6 +91,6 @@ def creer_etat_demo() -> Etat:
 
 def creer_assistant() -> AssistantClient:
     if os.environ.get("SOUK_IA") == "ollama":
-        modele = os.environ.get("SOUK_MODELE", "qwen2.5:1.5b")
+        modele = os.environ.get("SOUK_MODELE", "qwen3.5:9b")
         return AssistantClient.depuis_dossier(DOSSIER_FAQ, GenerateurOllama(modele))
     return AssistantClient.depuis_dossier(DOSSIER_FAQ)  # réponse extractive, hors ligne

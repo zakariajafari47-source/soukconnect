@@ -1,6 +1,6 @@
-........................................................................ [ 36%]
-........................................................................ [ 73%]
-.....................................................                    [100%]
+........................................................................ [ 35%]
+........................................................................ [ 70%]
+...........................................................              [100%]
 =============================== tests coverage ================================
 ______________ coverage: platform win32, python 3.14.11-final-0 _______________
 
@@ -11,7 +11,7 @@ soukconnect\actions_panier.py         61      1      4      1    97%   86
 soukconnect\alerte_stock.py           16      0      6      0   100%
 soukconnect\api.py                    93      0      6      1    99%   191->193
 soukconnect\arbre_prix.py             83      1     36      1    98%   85
-soukconnect\assistant.py             117      1     22      1    99%   70->72, 161
+soukconnect\assistant.py             129      0     28      2    99%   70->72, 161->164
 soukconnect\catalogue.py              40      1     10      3    92%   38->37, 40, 45->47
 soukconnect\categories.py             73      2     18      1    97%   18, 38
 soukconnect\client.py                 29      5      4      1    82%   22, 36, 44, 57, 60
@@ -20,7 +20,7 @@ soukconnect\commande.py              113      2     16      1    98%   63, 177
 soukconnect\cooperative.py            31      4      6      2    84%   17, 29, 39, 50
 soukconnect\demo.py                   28      1      4      1    94%   39
 soukconnect\depots.py                 32      3      0      0    91%   48-49, 52
-soukconnect\donnees_demo.py           58      2      4      1    95%   94-95
+soukconnect\donnees_demo.py           58      0      4      0   100%
 soukconnect\evenements.py             11      0      2      0   100%
 soukconnect\exceptions.py             12      0      0      0   100%
 soukconnect\fabrique_paiement.py      15      3      2      1    76%   30, 34, 38
@@ -36,8 +36,8 @@ soukconnect\schemas.py                85      0      4      0   100%
 soukconnect\service_catalogue.py      43      0     14      0   100%
 soukconnect\service_commande.py       32      0      2      0   100%
 ------------------------------------------------------------------------------
-TOTAL                               1422     48    254     26    95%
+TOTAL                               1434     45    260     26    96%
 Coverage HTML written to dir htmlcov
 Coverage XML written to file coverage.xml
-Required test coverage of 80.0% reached. Total coverage: 95.47%
-197 passed in 4.95s
+Required test coverage of 80.0% reached. Total coverage: 95.69%
+203 passed in 8.61s

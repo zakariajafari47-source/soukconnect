@@ -78,3 +78,60 @@ def test_sans_serveur_ollama_on_retombe_sur_la_reponse_extractive():
     passage = Passage("faq.md", "Livraison", "Livraison en 3 jours.")
     generateur = GenerateurOllama(url="http://127.0.0.1:9", delai_s=2)  # aucun serveur ici
     assert generateur.generer("Délai ?", [passage]) == "Livraison en 3 jours."
+
+
+def test_ollama_qwen_local_sans_raisonnement(monkeypatch):
+    from io import BytesIO
+
+    from soukconnect.assistant import GenerateurOllama
+
+    def repondre(requete, timeout):
+        corps = json.loads(requete.data)
+        assert corps["model"] == "qwen3.5:9b"
+        assert corps["think"] is False
+        assert corps["stream"] is False
+        assert timeout == 180
+        assert "Livraison en trois jours" in corps["prompt"]
+        return BytesIO(b'{"done":true,"response":" Trois jours. "}')
+
+    monkeypatch.setattr("urllib.request.urlopen", repondre)
+    passage = Passage("livraison.md", "Délais", "Livraison en trois jours")
+    assert GenerateurOllama().generer_strict("Quel délai ?", [passage]) == "Trois jours."
+
+
+@pytest.mark.parametrize(
+    "donnees",
+    [
+        {"done": False, "response": "Inachevé"},
+        {"done": True, "response": "  "},
+        {"done": True, "response": None},
+        {"error": "Modèle absent"},
+    ],
+)
+def test_ollama_incomplet_repli_boutique_et_echec_mesure(monkeypatch, donnees):
+    from io import BytesIO
+
+    from soukconnect.assistant import GenerateurOllama
+
+    def repondre(requete, timeout):
+        return BytesIO(json.dumps(donnees).encode())
+
+    monkeypatch.setattr("urllib.request.urlopen", repondre)
+    passage = Passage("faq.md", "Frais", "Le tarif est de 35 DH.")
+    generateur = GenerateurOllama()
+    with pytest.raises(ValueError):
+        generateur.generer_strict("Tarif ?", [passage])
+    assert generateur.generer("Tarif ?", [passage]) == passage.texte
+
+
+def test_choix_modele_par_environnement(monkeypatch):
+    from soukconnect.donnees_demo import creer_assistant
+
+    monkeypatch.setenv("SOUK_IA", "ollama")
+    monkeypatch.setenv("SOUK_MODELE", "modele-de-test")
+
+    def generer(self, question, passages):
+        return self.modele
+
+    monkeypatch.setattr("soukconnect.assistant.GenerateurOllama.generer", generer)
+    assert creer_assistant().repondre("La livraison est-elle gratuite ?").texte == "modele-de-test"

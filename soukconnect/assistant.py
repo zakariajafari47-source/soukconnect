@@ -140,27 +140,41 @@ class GenerateurOllama:
     nombre_passages = 3
 
     def __init__(
-        self, modele: str = "qwen2.5:1.5b", url: str = "http://localhost:11434", delai_s: int = 60
+        self, modele: str = "qwen3.5:9b", url: str = "http://localhost:11434", delai_s: int = 180
     ):
         self.modele, self.url, self.delai_s = modele, url, delai_s
 
     def generer(self, question: str, passages: list[Passage]) -> str:
+        try:
+            return self.generer_strict(question, passages)
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            return GenerateurExtractif().generer(question, passages)
+
+    def generer_strict(self, question: str, passages: list[Passage]) -> str:
+        """Exiger une réponse du modèle pour les mesures, sans repli silencieux."""
         corps = {
             "model": self.modele,
             "prompt": construire_prompt(question, passages),
             "stream": False,
             "options": {"temperature": 0.1},  # réponses plus stables
         }
+        if self.modele.startswith("qwen3.5:"):
+            corps["think"] = False
+            corps["options"]["num_ctx"] = 2048
         requete = urllib.request.Request(
             f"{self.url}/api/generate",
             data=json.dumps(corps).encode("utf-8"),
             headers={"Content-Type": "application/json"},
         )
-        try:
-            with urllib.request.urlopen(requete, timeout=self.delai_s) as reponse:
-                return json.loads(reponse.read())["response"].strip()
-        except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError):
-            return GenerateurExtractif().generer(question, passages)  # échouer de façon sûre
+        with urllib.request.urlopen(requete, timeout=self.delai_s) as reponse:
+            resultat = json.loads(reponse.read())
+        texte = resultat.get("response") if isinstance(resultat, dict) else None
+        if not isinstance(texte, str):
+            raise ValueError("Réponse Ollama invalide")
+        texte = texte.strip()
+        if not texte or not resultat.get("done"):
+            raise ValueError("Génération Ollama incomplète")
+        return texte
 
 
 # --- L'assistant -------------------------------------------------------------------------------

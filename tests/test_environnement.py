@@ -12,7 +12,7 @@ def test_version_de_python_suffisante():
 
 
 def test_le_paquet_a_une_version():
-    assert soukconnect.__version__ == "0.1.0"
+    assert soukconnect.__version__ == "1.0.0"
 
 
 def test_formater_prix_en_dirhams():
