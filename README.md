@@ -51,3 +51,4 @@ IA.md          journal d'utilisation de l'IA
 ## Fonctionnalités
 
 - US-33 · Recherche par mots-clés sans accents ni majuscules
+- US-32 · Alerte de stock bas après paiement
