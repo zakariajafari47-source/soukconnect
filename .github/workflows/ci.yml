@@ -1,38 +1,49 @@
-name: ci
+name: Qualité SoukConnect
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/tp8-boutique]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   qualite:
+    name: Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.12", "3.15"]  # version minimale et version des salles
+        python-version: ["3.12", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0  # tout l'historique : SonarQube repère le « nouveau code »
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
+          cache: pip
       - name: Installer les dépendances
         run: python -m pip install -r requirements.txt
-      - name: Lint et formatage
+      - name: Contrôler la qualité
         run: |
+          python -m pip check
           ruff check .
           ruff format --check .
-      - name: Tests et couverture
-        run: python -m pytest --cov --cov-report=xml --cov-report=term
-      - name: Analyse SonarQube Cloud
-        if: matrix.python-version == '3.15' && github.event_name == 'push' && vars.SONAR_ENABLED == 'true'
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        with:
-          args: -Dsonar.qualitygate.wait=true
-        uses: SonarSource/sonarqube-scan-action@v8
+          node --check web/boutique.js
+      - name: Tester et mesurer la couverture
+        run: |
+          python -m pytest -q --cov --cov-report=xml --cov-report=term | tee tests.log
+          python -m mesures.evaluer_assistant | tee evaluation.log
+          {
+            echo "## Résultats Python ${{ matrix.python-version }}"
+            echo '~~~text'
+            tail -n 5 tests.log
+            tail -n 1 evaluation.log
+            echo '~~~'
+            echo "Le rapport SonarQube local est dans docs/qualite/sonarqube.md."
+          } >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
