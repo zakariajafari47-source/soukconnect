@@ -1,21 +1,21 @@
 # SoukConnect · Compte rendu des TP M114
 
-**25 décembre 2026 · Branche de revue sur GitHub · Windows · Python 3.14.11**
+**25 décembre 2026 · Branche principale sur GitHub · Windows · Python 3.14.11**
 
-La boutique fonctionne sur ce poste. La suite de 197 tests passe avec 95,47 % de couverture, branches comprises. Le parcours d’achat a également été vérifié dans un navigateur. La Quality Gate Sonar way est validée. [Rapport SonarQube](https://github.com/zakariajafari47-source/soukconnect/blob/feature/tp8-boutique/docs/qualite/sonarqube.md) · [Tests GitHub Actions](https://github.com/zakariajafari47-source/soukconnect/actions/runs/51836935898).
+La boutique fonctionne sur ce poste. La suite de 197 tests passe avec 95,47 % de couverture, branches comprises. Le parcours d’achat a également été vérifié dans un navigateur. La Quality Gate Sonar way est validée. [Rapport SonarQube](https://github.com/zakariajafari47-source/soukconnect/blob/main/docs/qualite/sonarqube.md) · [Tests GitHub Actions](https://github.com/zakariajafari47-source/soukconnect/actions/runs/51836935898).
 
 ## Retrouver le travail
 
 | Élément | Emplacement |
 |---|---|
 | Projet à ouvrir dans VS Code | `C:\dev\soukconnect-m114` |
-| Branche à examiner | `feature/tp8-boutique` |
+| Branche principale | `main` |
 | Dossier d’origine conservé avec ses modifications | `C:\dev\soukconnect` |
 | Boutique locale | [http://127.0.0.1:8000/](http://127.0.0.1:8000/) |
 | API interactive | [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) |
 | Couverture par fichier | `htmlcov\index.html` dans le projet installé |
 
-Le [support M114](https://claude.ai/artifact/LNRMTVvTSSTxeU6Jwjr1pE#poste) fournit les données de démonstration, les tests de référence, des modules Python, les gabarits et les trois fichiers web. La base Git provient du [dépôt SoukConnect](https://github.com/zakariajafari47-source/soukconnect), commit `f934a57`. Les changements sont publiés dans [feature/tp8-boutique](https://github.com/zakariajafari47-source/soukconnect/tree/feature/tp8-boutique) sur le dépôt existant. La branche main, les droits et les collaborateurs restent inchangés.
+Le [support M114](https://claude.ai/artifact/LNRMTVvTSSTxeU6Jwjr1pE#poste) fournit les données de démonstration, les tests de référence, des modules Python, les gabarits et les trois fichiers web. La base Git provient du [dépôt SoukConnect](https://github.com/zakariajafari47-source/soukconnect), commit `f934a57`. La branche `feature/tp8-boutique` a été fusionnée dans `main` sans modifier les droits des collaborateurs.
 
 ## Relancer la démonstration
 
@@ -102,7 +102,7 @@ Le dernier contrôle dans l’environnement réinstallé a donné **197 tests r�
 
 - **Travail sans IA.** Les prédictions TP4 et TP5 sont restées vierges. Les mesures ont déjà été faites. Pour respecter la chronologie demandée, convenir avec l’enseignant d’une nouvelle série avant de formuler des prédictions. Le kata TDD CodePromo du TP6 et ses tests successifs restent à réaliser sans IA. La référence assistée par IA de la branche de revue est déclarée dans IA.md.
 - **Revue et attribution.** IA.md décrit la contribution de Codex, y compris le code produit au-delà des squelettes. Vérifier avec l’enseignant les parties recevables et être capable d’expliquer chaque changement. Le sprint, les décisions du Product Owner, les deux relectures et la rétrospective humaines ne sont pas validés.
-- **Revue et livraison.** Le code est en ligne sur la branche de revue. Les approbations humaines, la fusion sur main et les tags de livraison restent en attente. Aucun collaborateur ni droit d’accès n’a été modifié.
+- **Revue et livraison.** La fusion directe dans `main` et les étiquettes Git ne valent pas approbation par des relecteurs humains. Les revues pédagogiques restent à mener.
 - **Options.** Le téléchargement Docker a échoué lors de la résolution DNS du serveur de distribution. Le serveur Windows natif a refusé de démarrer faute d’espace libre. SonarQube fonctionne donc dans Ubuntu WSL sur le même ordinateur. L’image Docker et le générateur Ollama réel restent non vérifiés.
 
 ## Résultats de qualité et redémarrage
@@ -116,3 +116,18 @@ wsl -d Ubuntu -- bash /mnt/c/dev/sonarqube-26.12.0.136340/demarrer.sh
 ```
 
 Le serveur et sa base de démonstration sont dans /var/tmp/soukconnect-m114 sous WSL. L’archive du projet ne contient ni le serveur ni ses identifiants. Conserver les exports pour garder la trace des résultats.
+
+## Repères Git
+
+Les [étiquettes du dépôt](https://github.com/zakariajafari47-source/soukconnect/tags) identifient les étapes du projet. Les étiquettes tp2 à tp7 ont été ajoutées après coup aux commits correspondants.
+
+| Étiquette | Commit ou étape |
+|---|---|
+| tp1 | bcb39d7 · Environnement et Git, étiquette conservée |
+| tp2 | f934a57 · Modèle objet |
+| tp3 | fa188b5 · Produits, paiements et remises |
+| tp4 | 6450bd6 · Files et catalogue |
+| tp5 | 5de99c3 · Arbres et mesures |
+| tp6 | c043272 · Tests et couverture. La référence CodePromo a été ajoutée plus tard dans d5f7ef4. |
+| tp7 | f647a39 · Résolution du conflit README après intégration des deux stories. Ce commit contient déjà les premiers travaux du TP8. |
+| tp8 et v1.0.0 | Version intégrée sur main avec la boutique, les tests et les résultats SonarQube |
