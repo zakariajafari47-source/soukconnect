@@ -3,7 +3,13 @@
 Plateforme SaaS de vente en ligne pour les coopératives d'artisans marocains.
 Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA, Settat).
 
-**Version de revue locale** · 180 tests réussis · couverture de 95,43 %. Voir [le compte rendu](DOCUMENTATION.md) et [le journal IA](IA.md) avant toute remise.
+[![Rapport SonarQube du projet](docs/qualite/sonarqube.svg)](docs/qualite/sonarqube.md)
+
+**197 tests réussis** sur le poste. [GitHub Actions](https://github.com/zakariajafari47-source/soukconnect/actions/runs/51836935898) a validé Python 3.12, 3.14 et 3.15. Consulter le [rapport SonarQube](docs/qualite/sonarqube.md), le [compte rendu](DOCUMENTATION.md) et le [journal IA](IA.md).
+
+## Essai rapide
+
+Ajouter deux huiles cosmétiques de 250 ml et saisir **BIENVENUE** dans le panier. Les 299,80 DH deviennent 269,82 DH après remise. Avec 35 DH de livraison, le total attendu est de 304,82 DH. **GRANDPANIER** offre 20 % dès 500 DH avant remise. Les codes sont une référence assistée par IA, distincte du kata en binôme.
 
 ## Binôme du dépôt
 

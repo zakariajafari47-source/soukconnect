@@ -1,8 +1,8 @@
 # SoukConnect · Compte rendu des TP M114
 
-**25 décembre 2026 · Version de revue locale · Windows · Python 3.14.11**
+**25 décembre 2026 · Branche de revue sur GitHub · Windows · Python 3.14.11**
 
-La boutique fonctionne sur ce poste. La suite de 180 tests passe avec 95,43 % de couverture, branches comprises. Le parcours d’achat a également été vérifié dans un navigateur. Les activités personnelles, la revue en binôme et la validation SonarQube restent à faire.
+La boutique fonctionne sur ce poste. La suite de 197 tests passe avec 95,47 % de couverture, branches comprises. Le parcours d’achat a également été vérifié dans un navigateur. La Quality Gate Sonar way est validée. [Rapport SonarQube](https://github.com/zakariajafari47-source/soukconnect/blob/feature/tp8-boutique/docs/qualite/sonarqube.md) · [Tests GitHub Actions](https://github.com/zakariajafari47-source/soukconnect/actions/runs/51836935898).
 
 ## Retrouver le travail
 
@@ -15,7 +15,7 @@ La boutique fonctionne sur ce poste. La suite de 180 tests passe avec 95,43 % de
 | API interactive | [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) |
 | Couverture par fichier | `htmlcov\index.html` dans le projet installé |
 
-Le [support M114](https://claude.ai/artifact/LNRMTVvTSSTxeU6Jwjr1pE#poste) fournit les données de démonstration, les tests de référence, des modules Python, les gabarits et les trois fichiers web. La base Git provient du [dépôt SoukConnect](https://github.com/zakariajafari47-source/soukconnect), commit `f934a57`. Les modifications restent sur le poste. Aucun push, changement de droits ou ajout de collaborateur n’a été effectué.
+Le [support M114](https://claude.ai/artifact/LNRMTVvTSSTxeU6Jwjr1pE#poste) fournit les données de démonstration, les tests de référence, des modules Python, les gabarits et les trois fichiers web. La base Git provient du [dépôt SoukConnect](https://github.com/zakariajafari47-source/soukconnect), commit `f934a57`. Les changements sont publiés dans [feature/tp8-boutique](https://github.com/zakariajafari47-source/soukconnect/tree/feature/tp8-boutique) sur le dépôt existant. La branche main, les droits et les collaborateurs restent inchangés.
 
 ## Relancer la démonstration
 
@@ -42,6 +42,12 @@ py -3.14 -m venv .venv
 3. Cliquer sur **Commander**. La commande de test SC-1001 est passée au statut « payée ». Les 35 DH de livraison ont porté le total à **423,80 DH**, pour un délai annoncé de trois jours.
 4. Constater que le panier est vide. Le stock d’huile est passé de 40 à 38 et celui d’amlou de 30 à 29.
 5. Demander « Puis-je payer en espèces ? ». La réponse cite la rubrique « Moyens de paiement acceptés » de paiement.md et indique le plafond de 3 000 DH à la livraison.
+
+## Vérification des codes promo
+
+Une seconde démonstration a été réalisée après redémarrage. Deux huiles ARG-250 et le code BIENVENUE donnent 299,80 DH moins 29,98 DH, puis 35 DH de livraison. Le navigateur a confirmé 304,82 DH. Le code GRANDPANIER exige au moins 500 DH avant remise. La politique de remise est évaluée avant la réservation et le montant est figé. Deux tests vérifient qu’un code inconnu ou un panier trop petit ne modifient ni le stock ni le panier.
+
+Les 14 cas du support ont été intégrés ensemble. Le premier essai a échoué, car le module était absent. La référence IA a ensuite passé les 14 cas et trois scénarios API supplémentaires. Ce travail ne reproduit pas la séance TDD en binôme.
 
 ## Travaux réalisés
 
@@ -90,11 +96,23 @@ git log --graph --oneline --all -20
 git diff --stat main...HEAD
 ```
 
-Le dernier contrôle dans l’environnement réinstallé a donné **180 tests réussis en 6,09 s**, **95,43 %** de couverture et **64 fichiers** conformes au format Ruff. Aucune dépendance cassée ni erreur de syntaxe JavaScript détectée. Les sorties sont dans docs/mesures/tests_windows.txt et docs/mesures/evaluation_tp8.txt. Le ZIP contient les sources et les rapports. L’historique Git, l’environnement virtuel et les rapports HTML générés restent dans le dossier installé.
+Le dernier contrôle dans l’environnement réinstallé a donné **197 tests réussis en 4,95 s**, **95,47 %** de couverture et **69 fichiers** conformes au format Ruff. Aucune dépendance cassée ni erreur de syntaxe JavaScript détectée. Les sorties sont dans docs/mesures/tests_windows.txt et docs/mesures/evaluation_tp8.txt. Le ZIP contient les sources et les rapports. L’historique Git, l’environnement virtuel et les rapports HTML générés restent dans le dossier installé.
 
 ## À terminer avant une remise éventuelle
 
-- **Travail sans IA.** Les prédictions TP4 et TP5 sont restées vierges. Les mesures ont déjà été faites. Pour respecter la chronologie demandée, convenir avec l’enseignant d’une nouvelle série avant de formuler des prédictions. Le kata TDD CodePromo du TP6 et ses tests successifs restent à réaliser sans IA. La boutique ne propose pas de code promotionnel.
+- **Travail sans IA.** Les prédictions TP4 et TP5 sont restées vierges. Les mesures ont déjà été faites. Pour respecter la chronologie demandée, convenir avec l’enseignant d’une nouvelle série avant de formuler des prédictions. Le kata TDD CodePromo du TP6 et ses tests successifs restent à réaliser sans IA. La référence assistée par IA de la branche de revue est déclarée dans IA.md.
 - **Revue et attribution.** IA.md décrit la contribution de Codex, y compris le code produit au-delà des squelettes. Vérifier avec l’enseignant les parties recevables et être capable d’expliquer chaque changement. Le sprint, les décisions du Product Owner, les deux relectures et la rétrospective humaines ne sont pas validés.
-- **Validation externe.** Les clés de projet SonarQube sont proposées d’après le dépôt et restent à confirmer. La CI prévoit les tests sur Python 3.12 et 3.15. Seule la version 3.14.11 a été vérifiée localement. Le scan configuré sur main nécessite SONAR_ENABLED et le secret SONAR_TOKEN. Aucun résultat de Quality Gate ou capture de tableau de bord n’est disponible.
-- **Livraison.** Aucune publication GitHub, PR, protection de main ou nouvelle étiquette de livraison. Les branches de travail sont locales. Le moteur Docker n’était pas lancé. L’image et le mode génératif Ollama n’ont pas été testés. Le retour au mode extractif en l’absence de serveur est couvert par les tests.
+- **Revue et livraison.** Le code est en ligne sur la branche de revue. Les approbations humaines, la fusion sur main et les tags de livraison restent en attente. Aucun collaborateur ni droit d’accès n’a été modifié.
+- **Options.** Le téléchargement Docker a échoué lors de la résolution DNS du serveur de distribution. Le serveur Windows natif a refusé de démarrer faute d’espace libre. SonarQube fonctionne donc dans Ubuntu WSL sur le même ordinateur. L’image Docker et le générateur Ollama réel restent non vérifiés.
+
+## Résultats de qualité et redémarrage
+
+La première analyse SonarQube a repéré une comparaison ambiguë dans le test des numéros de commande. Après séparation des deux objets, le second passage a trouvé zéro anomalie, vulnérabilité ou défaut de maintenabilité. Le taux de duplication est de 0 % et la couverture affichée de 95,5 %. La synthèse graphique provient de l’API du serveur. Le fichier docs/qualite/sonarqube.json contient les mesures et les deux conditions de la Quality Gate.
+
+Le tableau de bord [SonarQube local](http://127.0.0.1:9002/dashboard?id=soukconnect) est accessible sur ce poste. Si le serveur est arrêté, lancer la commande ci-dessous dans une fenêtre PowerShell dédiée et laisser la fenêtre ouverte.
+
+```powershell
+wsl -d Ubuntu -- bash /mnt/c/dev/sonarqube-26.12.0.136340/demarrer.sh
+```
+
+Le serveur et sa base de démonstration sont dans /var/tmp/soukconnect-m114 sous WSL. L’archive du projet ne contient ni le serveur ni ses identifiants. Conserver les exports pour garder la trace des résultats.

@@ -28,3 +28,14 @@ Demande initiale résumée : réaliser les TP SoukConnect sur le poste et docume
 | 6 | Codex, qualité | Fixtures, doublures et CI | Kata individuel sans IA laissé à réaliser | 139 tests à cette étape |
 | 7 | Codex, implémentation et revue | US-32 et US-33, exercice de conflit | Pas de relecteur humain simulé | Tests d’acceptation et intégration |
 | 8 | Codex, API et évaluation | Routes, interface du support, FAQ et rapport | Correction du nom stock_restant et des deux passages mal classés | 180 tests, achat fictif et 15 questions |
+
+
+## Suite de la demande · publication dans le même dépôt
+
+Le projet a ensuite été publié sur une branche de revue à la demande de l’utilisateur. La référence IA ne vaut pas validation des exercices « IA éteinte ».
+
+| Date | TP | Outil | Demande | Apport retenu | Limite ou correction | Vérification |
+|---|---|---|---|---|---|---|
+| 25/12/2026 | 6 et 8 | Codex | Compléter les fonctions restantes | CodePromo, adaptation Strategy, formulaire et API | 14 tests fournis intégrés en bloc, sans prétendre à une séance TDD en binôme | 14 tests métier, 3 tests API et achat fictif à 304,82 DH |
+| 25/12/2026 | 6 | Codex et SonarQube | Analyser le dépôt localement | Community Build sous WSL, correction S5863 | Test rendu explicite, sans désactiver la règle | Quality Gate OK et 95,5 % de couverture |
+| 25/12/2026 | 7 et 8 | Codex | Montrer les résultats dans le dépôt existant | CI sur trois versions Python et rapport exporté | Aucune revue humaine ou fusion simulée | GitHub Actions et docs/qualite/sonarqube.json |
