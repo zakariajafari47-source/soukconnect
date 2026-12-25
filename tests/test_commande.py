@@ -5,19 +5,25 @@ import pytest
 
 from soukconnect.client import Client
 from soukconnect.commande import Commande, StatutCommande
-from soukconnect.exceptions import PanierVide, StockInsuffisant, TransitionInterdite
+from soukconnect.exceptions import (
+    PaiementRefuse,
+    PanierVide,
+    StockInsuffisant,
+    TransitionInterdite,
+)
+from soukconnect.paiement import PaiementLivraison, PaiementVirement
 from soukconnect.panier import Panier
-from soukconnect.produit import Produit
+from soukconnect.produit import Produit, ProduitEnStock
 
 YOUSSEF = Client("Youssef Alaoui", "youssef@example.ma", "Casablanca")
 
 
 def huile(stock: int = 10) -> Produit:
-    return Produit("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), stock)
+    return ProduitEnStock("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), stock)
 
 
 def tapis(stock: int = 2) -> Produit:
-    return Produit("TAP-01", "Tapis Azilal 2 × 1 m", Decimal("1200.00"), stock)
+    return ProduitEnStock("TAP-01", "Tapis Azilal 2 × 1 m", Decimal("1200.00"), stock)
 
 
 def commande_de(*achats: tuple[Produit, int]) -> Commande:
@@ -32,7 +38,9 @@ def test_le_numero_suit_le_format_sc():
 
 
 def test_deux_commandes_ont_des_numeros_differents():
-    assert commande_de((huile(), 1)).numero != commande_de((huile(), 1)).numero
+    premiere = commande_de((huile(), 1))
+    seconde = commande_de((huile(), 1))
+    assert premiere.numero != seconde.numero
 
 
 def test_commander_reserve_le_stock_et_vide_le_panier():
@@ -81,7 +89,7 @@ def test_livraison_gratuite_au_dela_de_500():
 
 def test_cycle_de_vie_normal():
     commande = commande_de((huile(), 1))
-    commande.payer()
+    commande.payer(PaiementLivraison())
     commande.expedier()
     commande.livrer()
     assert commande.statut is StatutCommande.LIVREE
@@ -96,7 +104,7 @@ def test_on_ne_peut_pas_expedier_une_commande_non_payee():
 
 def test_on_ne_peut_pas_annuler_une_commande_expediee():
     commande = commande_de((huile(), 1))
-    commande.payer()
+    commande.payer(PaiementLivraison())
     commande.expedier()
     with pytest.raises(TransitionInterdite):
         commande.annuler()
@@ -107,4 +115,14 @@ def test_annuler_remet_le_stock():
     commande = commande_de((produit, 4))
     commande.annuler()
     assert produit.stock == 10
-    assert commande.statut is StatutCommande.ANNULEEs
+    assert commande.statut is StatutCommande.ANNULEE
+
+
+def test_un_paiement_refuse_ne_confirme_pas_la_commande():
+    commande = commande_de((huile(), 1))
+
+    with pytest.raises(PaiementRefuse):
+        commande.payer(PaiementVirement(confirme=False))
+
+    assert commande.statut is StatutCommande.EN_ATTENTE
+    assert len(commande.historique) == 1

@@ -10,7 +10,6 @@ __pycache__/
 .coverage
 coverage.xml
 htmlcov/
-.scannerwork/
 
 # Secrets et configuration locale : jamais dans le dépôt
 .env
@@ -22,3 +21,8 @@ dist/
 # Fichiers des systèmes d'exploitation
 .DS_Store
 Thumbs.db
+
+# Scanner SonarQube local
+.sonar/
+.pysonar/
+.scannerwork/
