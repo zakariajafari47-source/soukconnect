@@ -142,6 +142,7 @@ function brancherCommande() {
       const panier = await obtenirPanier();
       const corps = {
         panier_id: panier.id,
+        code_promo: formulaire.get("code_promo").trim() || null,
         moyen: formulaire.get("moyen"),
         numero_carte: formulaire.get("numero_carte") || null,
         telephone: formulaire.get("telephone") || null,

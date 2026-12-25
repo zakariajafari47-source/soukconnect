@@ -14,4 +14,4 @@ Après la commande, vous recevez une référence de virement au format VIR-00012
 
 ## Codes promo
 
-La version de démonstration ne gère pas encore les codes promo. Dans le parcours prévu, un code promo se saisit dans le panier avant de payer. Chaque code a une date d'expiration et parfois un montant minimum d'achat. Un seul code par commande.
+Dans le panier, saisissez BIENVENUE pour 10 % de remise ou GRANDPANIER pour 20 % dès 500 DH d'achat. La livraison est calculée après remise. Chaque code a une date d'expiration et parfois un montant minimum d'achat. Un seul code par commande.

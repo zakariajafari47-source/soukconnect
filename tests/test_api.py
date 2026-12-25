@@ -202,3 +202,25 @@ def test_l_interface_web_est_servie_a_la_racine(client):
 
 def test_la_documentation_openapi_est_generee(client):
     assert "/api/v1/commandes" in client.get("/openapi.json").json()["paths"]
+
+
+def test_promotion_sur_commande(client):
+    panier = nouveau_panier(client, ("ARG-250", 2))
+    resultat = client.post(
+        "/api/v1/commandes",
+        json={"panier_id": panier, "moyen": "livraison", "code_promo": " bienvenue "},
+    )
+    assert resultat.status_code == 201
+    assert resultat.json()["sous_total"] == 26982
+    assert resultat.json()["total"] == 30482
+
+
+@pytest.mark.parametrize("code", ["INCONNU", "GRANDPANIER"])
+def test_promotion_invalide_preserve_panier_et_stock(client, code):
+    panier = nouveau_panier(client, ("ARG-250", 2))
+    resultat = client.post(
+        "/api/v1/commandes", json={"panier_id": panier, "moyen": "livraison", "code_promo": code}
+    )
+    assert resultat.status_code == 400
+    assert client.get(f"/api/v1/paniers/{panier}").json()["sous_total"] == 29980
+    assert client.get("/api/v1/produits/ARG-250").json()["stock"] == 40

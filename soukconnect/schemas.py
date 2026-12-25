@@ -107,6 +107,7 @@ class CommandeIn(BaseModel):
     moyen: Literal["carte", "virement", "livraison", "mobile"]
     numero_carte: str | None = None
     telephone: str | None = None
+    code_promo: str | None = None
 
 
 class LigneCommandeDto(BaseModel):

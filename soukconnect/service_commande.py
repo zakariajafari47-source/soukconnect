@@ -8,6 +8,7 @@ from soukconnect.evenements import Evenements
 from soukconnect.exceptions import PaiementRefuse
 from soukconnect.paiement import MoyenPaiement
 from soukconnect.panier import Panier
+from soukconnect.remise import PolitiqueRemise
 
 
 class ServiceCommande:
@@ -15,8 +16,10 @@ class ServiceCommande:
         self._commandes = commandes
         self._evenements = evenements
 
-    def passer_commande(self, panier: Panier, moyen: MoyenPaiement) -> Commande:
-        commande = Commande.depuis_panier(panier)  # réserve le stock, vide le panier
+    def passer_commande(
+        self, panier: Panier, moyen: MoyenPaiement, remise: PolitiqueRemise | None = None
+    ) -> Commande:
+        commande = Commande.depuis_panier(panier, remise)  # réserve le stock, vide le panier
         try:
             commande.payer(moyen)
         except PaiementRefuse:

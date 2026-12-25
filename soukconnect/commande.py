@@ -64,7 +64,8 @@ class Commande:
         self._numero = f"SC-{next(Commande._numeros)}"
         self._client = client
         self._lignes = tuple(lignes)
-        self._remise = remise or SansRemise()
+        brut = sum((ligne.sous_total() for ligne in self._lignes), Decimal("0"))
+        self._sous_total = (remise or SansRemise()).appliquer(brut)
         self._statut = StatutCommande.EN_ATTENTE
         self._historique = [StatutCommande.EN_ATTENTE]
         self._recu: RecuPaiement | None = None
@@ -74,6 +75,12 @@ class Commande:
         """Réserve le stock de chaque ligne (tout ou rien), crée la commande, vide le panier."""
         if panier.est_vide():
             raise PanierVide("Le panier est vide")
+        # Valider la remise avant toute réservation ou modification du panier.
+        lignes = [
+            LigneCommande(ligne.produit, ligne.produit.prix, ligne.quantite)
+            for ligne in panier.lignes
+        ]
+        commande = cls(panier.client, lignes, remise)
         reservees: list[tuple[Produit, int]] = []
         try:
             for ligne in panier.lignes:
@@ -83,11 +90,6 @@ class Commande:
             for produit, quantite in reservees:  # on défait ce qui a été réservé
                 produit.liberer(quantite)
             raise
-        lignes = [
-            LigneCommande(ligne.produit, ligne.produit.prix, ligne.quantite)
-            for ligne in panier.lignes
-        ]
-        commande = cls(panier.client, lignes, remise)
         panier.vider()
         return commande
 
@@ -119,8 +121,7 @@ class Commande:
     # --- Montants ------------------------------------------------------------------
     def sous_total(self) -> Decimal:
         """Montant des articles, remise déduite."""
-        brut = sum((ligne.sous_total() for ligne in self._lignes), Decimal("0"))
-        return self._remise.appliquer(brut)
+        return self._sous_total
 
     def poids_kg(self) -> Decimal:
         poids = (ligne.produit.poids_kg * ligne.quantite for ligne in self._lignes)

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import Annotated
@@ -13,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from soukconnect.catalogue import ProduitIntrouvable
 from soukconnect.categories import Categorie
 from soukconnect.client import Client
+from soukconnect.code_promo import choisir_remise
 from soukconnect.depots import RessourceIntrouvable
 from soukconnect.donnees_demo import Etat, creer_etat_demo
 from soukconnect.exceptions import (
@@ -130,7 +132,8 @@ def passer_commande(corps: CommandeIn, etat: EtatInjecte):
     panier = etat.paniers.obtenir(corps.panier_id)
     details = {"numero_carte": corps.numero_carte or "", "telephone": corps.telephone or ""}
     moyen = etat.paiements.creer(corps.moyen, details)  # Factory
-    commande = etat.service_commande.passer_commande(panier, moyen)  # Facade
+    remise = choisir_remise(corps.code_promo, date.today())
+    commande = etat.service_commande.passer_commande(panier, moyen, remise)  # Facade
     return CommandeDto.depuis(commande)
 
 
