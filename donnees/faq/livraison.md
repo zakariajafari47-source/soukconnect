@@ -2,7 +2,7 @@
 
 ## Délais de livraison
 
-Les produits en stock sont expédiés sous 24 heures ouvrées et livrés en 3 jours en moyenne partout au Maroc. Les produits sur mesure, comme les tapis aux dimensions du client, sont fabriqués à la commande : comptez le délai de fabrication indiqué sur la fiche, puis 3 jours de transport.
+Quand vais-je recevoir mon colis ? Les produits en stock sont expédiés sous 24 heures ouvrées et livrés en 3 jours en moyenne partout au Maroc. Les produits sur mesure, comme les tapis aux dimensions du client, sont fabriqués à la commande : comptez le délai de fabrication indiqué sur la fiche, puis 3 jours de transport.
 
 ## Frais de livraison
 

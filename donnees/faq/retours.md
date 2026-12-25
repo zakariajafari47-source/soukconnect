@@ -6,7 +6,7 @@ Vous disposez de 7 jours après la réception pour retourner un article qui ne v
 
 ## Articles qui ne peuvent pas être retournés
 
-Les produits sur mesure, comme un tapis tissé aux dimensions demandées, ne sont ni repris ni échangés. Les produits cosmétiques ouverts, comme une huile d'argan dont le flacon a été entamé, ne peuvent pas être retournés pour des raisons d'hygiène.
+Peut-on retourner une création personnalisée ? Les produits sur mesure, comme un tapis tissé aux dimensions demandées, ne sont ni repris ni échangés. Les produits cosmétiques ouverts, comme une huile d'argan dont le flacon a été entamé, ne peuvent pas être retournés pour des raisons d'hygiène.
 
 ## Remboursement
 

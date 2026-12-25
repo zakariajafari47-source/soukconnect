@@ -74,7 +74,7 @@ def decouper(source: str, contenu: str) -> list[Passage]:
 
 def filtrer_injections(passages: list[Passage]) -> list[Passage]:
     """Garde-fou : un passage qui contient des instructions n'est pas indexé."""
-    return [p for p in passages if not MOTIF_INJECTION.search(p.texte)]
+    return [p for p in passages if not MOTIF_INJECTION.search(f"{p.titre} {p.texte}")]
 
 
 class IndexPassages:
@@ -187,7 +187,8 @@ class AssistantClient:
         return self._index.rechercher(question[:LONGUEUR_MAX_QUESTION], k)
 
     def repondre(self, question: str) -> Reponse:
-        resultats = [(p, s) for p, s in self.rechercher(question.strip()) if s >= SEUIL_PERTINENCE]
+        question = question.strip()[:LONGUEUR_MAX_QUESTION]
+        resultats = [(p, s) for p, s in self.rechercher(question) if s >= SEUIL_PERTINENCE]
         if not resultats:
             return Reponse(REPONSE_INCONNUE, [], 0.0)
         passages = [p for p, _ in resultats][: self._generateur.nombre_passages]
