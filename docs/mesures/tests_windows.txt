@@ -40,4 +40,4 @@ TOTAL                               1422     48    254     26    95%
 Coverage HTML written to dir htmlcov
 Coverage XML written to file coverage.xml
 Required test coverage of 80.0% reached. Total coverage: 95.47%
-197 passed in 6.25s
+197 passed in 4.95s
