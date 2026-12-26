@@ -1,5 +1,21 @@
-# SoukConnect
+# SoukConnect for Books
 
+[Guide de démarrage](books/README.md) · [Cahier des charges et UML](books/docs/ACADEMIE.md) · [Tests Books](books/docs/TESTS.md) · [Présentation](books/docs/SOUTENANCE.md)
+
+![SoukConnect for Books sur ordinateur](books/docs/store.jpg)
+
+Depuis la racine avec Python 3.14 et l’environnement virtuel activé, installer et lancer la nouvelle application.
+
+```powershell
+python -m pip install -r requirements-books.txt
+python manage.py startbooks --demo
+```
+
+Ouvrir [la boutique de livres](http://127.0.0.1:8100). Les liens de vérification locale arrivent dans le dossier privé books-data/mail. Les cinq profils de démonstration sont fictifs. Pour tester une remise, créer deux comptes dans deux profils de navigateur.
+
+## Boutique des coopératives · TP1 à TP8
+
+Les résultats SonarQube et la couverture ci-dessous concernent la boutique artisanale. Les deux applications fonctionnent indépendamment.
 Plateforme SaaS de vente en ligne pour les coopératives d'artisans marocains.
 Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA, Settat).
 

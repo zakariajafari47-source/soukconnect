@@ -48,3 +48,7 @@ Le projet a ensuite été publié sur une branche de revue à la demande de l’
 | Capturer les résultats SonarQube | Nouvelle analyse et deux captures du tableau de bord | 95,7 % sur le projet, 95,8 % sur le nouveau code. Les quatre alertes provoquées à titre pédagogique sont isolées du vrai projet. |
 | Tester Docker et Ollama | Image allégée, test de commande et comparaison de 15 questions avec qwen3.5:9b | Le repli automatique est désactivé dans la comparaison. Deux reformulations demandent une lecture critique. Voir docs/mesures/ollama.md. |
 | Préparer le travail en binôme | Grilles et rôles proposés | Les prédictions, la séance sans IA, les décisions et les avis restent à produire par les étudiants. |
+
+## Extension hors barème · SoukConnect for Books
+
+Codex a réalisé l’extension à partir du cahier des charges fourni par Zakaria. La conception Django et SQLite, les écrans et illustrations, les traductions, les tests et les guides ont été générés avec IA. Les recommandations de l’application reposent sur des règles locales. Les soutenances, exercices sans IA et revues humaines restent à effectuer par les participants. La nouvelle application ne modifie ni le domaine métier historique ni les notes SonarQube des TP. Voir [les limites et les résultats vérifiés](books/docs/TESTS.md).

@@ -26,3 +26,6 @@ Thumbs.db
 .sonar/
 .pysonar/
 .scannerwork/
+
+/books-data/
+/books-static/

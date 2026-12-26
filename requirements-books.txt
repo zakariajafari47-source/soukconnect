@@ -1,0 +1,5 @@
+Django>=6.0.10,<6.2
+Pillow>=12.2
+whitenoise>=6.10
+uvicorn>=0.50
+tzdata

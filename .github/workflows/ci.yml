@@ -34,6 +34,12 @@ jobs:
           ruff check .
           ruff format --check .
           node --check web/boutique.js
+      - name: Marché du livre (application indépendante)
+        run: |
+          python -m pip install -r requirements-books.txt
+          python manage.py makemigrations --check --dry-run
+          python manage.py test books
+          for module in books/static/*.js; do node --input-type=module --check < "$module"; done
       - name: Tester et mesurer la couverture
         run: |
           python -m pytest -q --cov --cov-report=xml --cov-report=term | tee tests.log
