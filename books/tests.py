@@ -71,6 +71,22 @@ class BooksTest(TestCase):
         t = self.post(self.buyer, "request", id=self.i)["id"]
         return {"id": t, "purchase": Purchase.objects.get(thread_id=t, state="pending").pk}
 
+    def test_registration_feedback(self):
+        d = {"email": "example.reader@example.com", "name": "Example Reader", "city": "Rabat"}
+        for value, code in [
+            ("tiny", "passwordLength"),
+            ("9" * 129, "passwordLength"),
+            (" " * 10, "passwordBlank"),
+            ("١٢٣٤٥٦٧٨٩", "passwordNumeric"),
+            ("password", "passwordCommon"),
+            ("Example Reader1", "passwordSimilar"),
+        ]:
+            with self.subTest(reason=code):
+                result = self.post(self.client, "register", 400, password=value, **d)
+                self.assertEqual(result["error"], code)
+        self.assertFalse(User.objects.filter(username=d["email"]).exists())
+        self.post(self.client, "register", password=secrets.token_urlsafe(18), **d)
+
     def test_register_verify_reset(self):
         c = Client()
         password = secrets.token_hex(16)

@@ -972,3 +972,23 @@ summary {
     scroll-behavior: auto !important;
   }
 }
+.accountError:not(:empty) {
+  padding: 12px;
+  background: #fff0ea;
+  color: #8b2a17;
+  border-radius: 9px;
+}
+.accountError:empty {
+  display: none;
+}
+input[aria-invalid="true"] {
+  border-color: #9e341d;
+}
+#passwordHint {
+  color: #465969;
+  line-height: 1.5;
+}
+.auth form .row button {
+  font-size: 14px;
+  padding: 8px 12px;
+}

@@ -86,5 +86,5 @@ def party(u, i):
 
 def clean_phone(d):
     s = field(d, "phone", 30, True)
-    require(not s or re.fullmatch(r"[+\d ()-]{6,30}", s))
+    require(not s or re.fullmatch(r"[+\d ()-]{6,30}", s), "phoneInvalid")
     return s

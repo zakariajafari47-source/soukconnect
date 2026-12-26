@@ -112,22 +112,38 @@ def run(root):
             def go(p, target):
                 p.evaluate("v=>location.hash=v", target)
 
-            def signin(p, email):
+            def signin(p, email, secret=pw):
                 go(p, "login")
-                submit(p, "login", email=email, password=pw)
+                submit(p, "login", email=email, password=secret)
                 p.wait_for_selector("#notices", state="attached")
 
             for p, name in [(seller, "seller"), (buyer, "buyer")]:
                 email = name + "@example.com"
                 go(p, "register")
-                submit(p, "register", email=email, password=pw, name=name, city="Rabat")
+                secret = pw
+                if name == "buyer":
+                    submit(
+                        p, "register", email=email, password="123456789", name=name, city="Rabat"
+                    )
+                    p.get_by_text("Ce mot de passe ne contient", exact=False).wait_for()
+                    submit(p, "register", password="password")
+                    p.get_by_text("Ce mot de passe est trop courant", exact=False).wait_for()
+                    click(p, "generatePassword")
+                    secret = p.input_value('[name="password"]')
+                    assert len(secret) == 22
+                    click(p, "togglePassword")
+                    assert p.locator('[name="password"]').get_attribute("type") == "text"
+                    click(p, "togglePassword")
+                    submit(p, "register")
+                else:
+                    submit(p, "register", email=email, password=pw, name=name, city="Rabat")
                 p.wait_for_selector('[data-op="login"]')
                 mail = next((root / "mail").glob("*.txt"))
                 p.goto(mail.read_text(encoding="utf8").splitlines()[-1])
                 mail.unlink()
                 submit(p, "verify")
                 p.wait_for_selector('[data-op="login"]')
-                signin(p, email)
+                signin(p, email, secret)
             print("Responsive + verified sign-in OK")
             go(seller, "sell")
             seller.set_input_files("[name=images]", [root / "photo.png", root / "photo.png"])

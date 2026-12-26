@@ -63,6 +63,19 @@ change|Changer le mot de passe|Change password|تغيير كلمة المرور
 save|Enregistrer|Save|حفظ
 done|Opération réussie|Success|تم بنجاح
 invalid|Vérifiez les champs du formulaire.|Check form fields.|راجع بيانات النموذج.
+passwordHint|8 à 128 caractères. Évitez les mots de passe courants, les suites de chiffres seules et les variantes de votre nom ou adresse e-mail.|Use 8–128 characters. Avoid common passwords, digits alone, and variations of your name or email.|استخدم من 8 إلى 128 حرفًا. تجنب الكلمات الشائعة والأرقام وحدها وما يشبه اسمك أو بريدك.
+passwordLength|Le mot de passe doit contenir entre 8 et 128 caractères.|Use 8 to 128 characters for your password.|يجب أن تتكون كلمة المرور من 8 إلى 128 حرفًا.
+passwordBlank|Le mot de passe ne peut pas être composé uniquement d’espaces.|Your password cannot consist of spaces alone.|لا يمكن أن تكون كلمة المرور مسافات فقط.
+passwordNumeric|Ce mot de passe ne contient que des chiffres. Ajoutez des lettres ou des mots.|This password contains only numbers. Add letters or words.|كلمة المرور أرقام فقط. أضف حروفًا أو كلمات.
+passwordCommon|Ce mot de passe est trop courant. Essayez plusieurs mots sans lien entre eux.|This password is too common. Try several unrelated words.|كلمة المرور شائعة جدًا. جرّب عدة كلمات غير مرتبطة.
+passwordSimilar|Ce mot de passe ressemble trop à votre nom ou à votre e-mail. Choisissez des mots différents.|This password is too similar to your name or email. Choose unrelated words.|كلمة المرور قريبة جدًا من اسمك أو بريدك. اختر كلمات مختلفة.
+phoneInvalid|Numéro incorrect. Utilisez des chiffres, espaces, +, tirets ou parenthèses, ou laissez ce champ vide.|Use digits, spaces, +, hyphens or parentheses, or leave the phone blank.|استخدم أرقامًا ومسافات وعلامة + وشرطات وأقواس أو اترك الهاتف فارغًا.
+emailInvalid|Vérifiez le format de votre adresse e-mail.|Check your email address format.|تحقق من صيغة البريد الإلكتروني.
+showPassword|Afficher|Show|إظهار
+hidePassword|Masquer|Hide|إخفاء
+generatePassword|Générer un mot de passe|Generate password|توليد كلمة مرور
+savePassword|Enregistrez le mot de passe généré dans votre gestionnaire avant de continuer.|Save the generated password in your password manager before continuing.|احفظ كلمة المرور المولدة في مدير كلمات المرور قبل المتابعة.
+requiredField|Champ obligatoire|Required field|حقل مطلوب
 weak|Choisissez un mot de passe unique de 8 caractères ou plus.|Choose a unique password of at least 8 characters.|اختر كلمة مرور فريدة من 8 أحرف على الأقل.
 expired|Lien expiré ou déjà utilisé.|Link expired or used.|الرابط منتهي أو مستعمل.
 duplicate|Cette adresse existe déjà.|Email already exists.|هذا البريد مسجل.

@@ -4,6 +4,7 @@ const $ = (s) => document.querySelector(s),
   main = $("main"),
   modal = $("dialog");
 const langs = ["fr", "en", "ar"];
+let verificationPending = false;
 let lang = localStorage.booksLang || "fr",
   data = {},
   me = null,
@@ -76,7 +77,8 @@ async function api(a, q = {}, post = false) {
   let x = await res
     .json()
     .catch(() => ({ error: res.status == 403 ? "denied" : "service" }));
-  if (!res.ok) throw Error(t(x.error || "service"));
+  if (!res.ok)
+    throw Object.assign(Error(t(x.error || "service")), { code: x.error });
   return x;
 }
 function nav(p) {
@@ -222,14 +224,56 @@ async function editor() {
     )
   );
 }
+function passwordError(value) {
+  const size = Array.from(value).length;
+  if (size < 8 || size > 128) return "passwordLength";
+  if (!value.trim()) return "passwordBlank";
+  if (/^\p{Decimal_Number}+$/u.test(value)) return "passwordNumeric";
+  return "";
+}
+function fieldProblem(f, message, name) {
+  const target = f.elements.namedItem(name);
+  const box = f.querySelector(".accountError");
+  if (!box) {
+    say(message);
+    return;
+  }
+  box.textContent = message;
+  if (target) {
+    target.setAttribute("aria-invalid", "true");
+    target.focus();
+  }
+}
 function account() {
   let fields =
     field("name", me?.name) +
     field("city", me?.city) +
     field("phone", me?.phone, "tel", "", true) +
     image("photo");
-  let pw = field("password", "", "password", 'minlength="8" maxlength="128"'),
-    email = field("email", "", "email");
+  const creating = route !== "login";
+  const pw =
+    field(
+      "password",
+      "",
+      "password",
+      creating
+        ? 'autocomplete="new-password" aria-describedby="passwordHint"'
+        : 'autocomplete="current-password"',
+    ) +
+    (creating
+      ? '<small id="passwordHint">' + t("passwordHint") + "</small>"
+      : "") +
+    '<div class="row">' +
+    button("togglePassword", "showPassword") +
+    (creating ? button("generatePassword") : "") +
+    "</div>" +
+    '<div role="alert" class="accountError"></div>';
+  const email = field(
+    "email",
+    "",
+    "email",
+    'autocomplete="username" maxlength="150"',
+  );
   if (route == "profile")
     return (
       title("profile") +
@@ -270,7 +314,7 @@ function account() {
       form("password", field("current", "", "password") + pw, "change") +
       (me.admin ? "" : form("deactivate", field("current", "", "password")))
     );
-  return `<section class="auth">${title(route)}${form(route, { register: fields + email + pw, login: email + pw, recover: email, resend: email, verify: hidden("token", id), reset: hidden("token", id) + pw }[route])}<div class="row">${[
+  return `<section class="auth">${title(route)}${route === "login" && verificationPending ? "<p role=status>" + t("unverified") + " " + t("mail") + "</p>" : ""}${form(route, { register: fields + email + pw, login: email + pw, recover: email, resend: email, verify: hidden("token", id), reset: hidden("token", id) + pw }[route])}<div class="row">${[
     "register",
     "login",
     "recover",
@@ -579,6 +623,8 @@ async function act(a, d) {
     return;
   }
   modal.close();
+  if (a === "register") verificationPending = res.verify;
+  if (["verify", "login"].includes(a)) verificationPending = false;
   say(["recover", "resend"].includes(a) || res.verify ? t("mail") : t("done"));
   if (a == "login") {
     nav(returnTo || "home");
@@ -648,6 +694,26 @@ document.addEventListener("click", async (e) => {
   let b = e.target.closest("[data-act]");
   if (!b) return;
   let { act: a, ...d } = b.dataset;
+  if (a === "togglePassword" || a === "generatePassword") {
+    const f = b.form,
+      input = f.elements.namedItem("password");
+    if (a === "generatePassword") {
+      const alphabet =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+      input.value = Array.from(
+        crypto.getRandomValues(new Uint8Array(22)),
+        (v) => alphabet[v % 64],
+      ).join("");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      f.querySelector("#passwordHint").textContent = t("savePassword");
+    } else {
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      b.textContent = t(show ? "hidePassword" : "showPassword");
+    }
+    input.focus();
+    return;
+  }
   if (a == "close") return modal.close();
   if (a == "clearRecent") {
     localStorage.removeItem("recent");
@@ -682,9 +748,20 @@ document.addEventListener("submit", async (e) => {
   if (!a) return;
   e.preventDefault();
   if (!f.checkValidity()) {
-    f.querySelector(":invalid")?.focus();
-    say(t("invalid"));
+    const bad = f.querySelector(":invalid");
+    bad?.focus();
+    fieldProblem(
+      f,
+      bad.validity.valueMissing
+        ? t("requiredField") + " · " + t(bad.name)
+        : t(bad.type === "email" ? "emailInvalid" : "invalid"),
+      bad.name,
+    );
     return;
+  }
+  if (["register", "reset", "password"].includes(a)) {
+    const error = passwordError(f.elements.namedItem("password").value);
+    if (error) return fieldProblem(f, t(error), "password");
   }
   let d = new FormData(f);
   for (let [k, v] of d) if (v instanceof File && !v.name) d.delete(k);
@@ -712,7 +789,16 @@ document.addEventListener("submit", async (e) => {
     await act(a, d);
   } catch (err) {
     if (modal.open) modal.close();
-    say(err.message);
+    const key =
+      err.code?.startsWith("password") || err.code === "weak"
+        ? "password"
+        : {
+            duplicate: "email",
+            emailInvalid: "email",
+            phoneInvalid: "phone",
+            imageError: "photo",
+          }[err.code];
+    fieldProblem(f, err.message, key);
   } finally {
     b.disabled = false;
   }
@@ -744,6 +830,15 @@ document.addEventListener("change", (e) => {
 });
 let timer;
 document.addEventListener("input", (e) => {
+  const f = e.target.form;
+  if (f?.querySelector(".accountError")) {
+    f.querySelector(".accountError").textContent = "";
+    f.querySelectorAll("[aria-invalid]").forEach((el) =>
+      el.removeAttribute("aria-invalid"),
+    );
+    if (e.target.name === "password" && f.querySelector("#passwordHint"))
+      f.querySelector("#passwordHint").textContent = t("passwordHint");
+  }
   if (e.target.name != "q" || !$("#hints") || route == "threads") return;
   clearTimeout(timer);
   timer = setTimeout(async () => {

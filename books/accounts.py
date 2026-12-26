@@ -40,11 +40,19 @@ def limit(request, action):
 
 def password(d, u):
     p = d.get("password", "")
-    require(8 <= len(p) <= 128, "weak")
+    require(8 <= len(p) <= 128, "passwordLength")
+    require(not p.isspace(), "passwordBlank")
     try:
         validate_password(p, u)
     except ValidationError as exc:
-        raise ValidationError("weak") from exc
+        codes = {error.code for error in exc.error_list}
+        reasons = {
+            "password_entirely_numeric": "passwordNumeric",
+            "password_too_common": "passwordCommon",
+            "password_too_similar": "passwordSimilar",
+        }
+        reason = next((value for key, value in reasons.items() if key in codes), "weak")
+        raise ValidationError(reason) from exc
     u.set_password(p)
 
 
@@ -69,7 +77,10 @@ def account(r, a, d):
     lang = d.get("lang")
     if a in ("register", "login", "recover", "resend"):
         email = field(d, "email").lower()
-        validate_email(email)
+        try:
+            validate_email(email)
+        except ValidationError as exc:
+            raise ValidationError("emailInvalid") from exc
         if a == "register":
             require(not User.objects.filter(username=email).exists(), "duplicate")
             u = User(username=email, email=email, first_name=field(d, "name"))
