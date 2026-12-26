@@ -2,7 +2,11 @@
 
 **25 décembre 2026 · Branche principale sur GitHub · Windows · Python 3.14.11**
 
-La boutique fonctionne sur ce poste. La suite de 197 tests passe avec 95,47 % de couverture, branches comprises. Le parcours d’achat a également été vérifié dans un navigateur. La Quality Gate Sonar way est validée. [Rapport SonarQube](https://github.com/zakariajafari47-source/soukconnect/blob/main/docs/qualite/sonarqube.md) · [Tests GitHub Actions](https://github.com/zakariajafari47-source/soukconnect/actions/runs/51836935898).
+La boutique fonctionne sur ce poste. La suite de 203 tests passe avec 95,69 % de couverture, branches comprises. Le parcours d’achat a également été vérifié dans un navigateur. La Quality Gate Sonar way est validée. [Rapport SonarQube](https://github.com/zakariajafari47-source/soukconnect/blob/main/docs/qualite/sonarqube.md) · [Tests GitHub Actions](https://github.com/zakariajafari47-source/soukconnect/actions/runs/51839912135).
+
+## Dernière vérification
+
+Le [guide des essais](docs/essais-tp8.md) permet de relancer Docker et Ollama. Les [résultats par question](docs/mesures/ollama.md) et les [captures du tableau SonarQube](docs/qualite/sonarqube.md) complètent les contrôles automatisés. Les travaux à faire en personne sont regroupés dans la [fiche du binôme](docs/a-terminer.md).
 
 ## Retrouver le travail
 
@@ -60,7 +64,7 @@ Les 14 cas du support ont été intégrés ensemble. Le premier essai a échoué
 | TP5 | Catégories, parcours en profondeur et en largeur, recherche par intervalle de prix et hauteur itérative. Mesure sur le poste, export CSV et graphique. 133 tests réussis. |
 | TP6 | Fixtures, doublures de paiement, couverture des branches avec seuil de 80 %, configuration Ruff, GitHub Actions et SonarQube. 139 tests réussis à cette étape. Le kata sans IA reste individuel. |
 | TP7 | Deux stories retenues pour les dépendances de la boutique. US-32 observe le stock après paiement. US-33 recherche tous les mots significatifs, sans tenir compte de la casse ni des accents. Branches séparées et fusion locale b1c0f3d. |
-| TP8 | Services et dépôts en mémoire, API FastAPI versionnée, interface web, expédition, annulation, assistant et configuration Docker. Les 21 tests API couvrent notamment le refus du paiement, la restitution du panier, l’accès interdit et le conflit après expédition. |
+| TP8 | Services et dépôts en mémoire, API FastAPI versionnée, interface web, expédition, annulation, assistant et configuration Docker. Les 24 tests API couvrent notamment le refus du paiement, la restitution du panier, l’accès interdit et le conflit après expédition. |
 
 ### Décisions et corrections
 
@@ -96,18 +100,18 @@ git log --graph --oneline --all -20
 git diff --stat main...HEAD
 ```
 
-Le dernier contrôle dans l’environnement réinstallé a donné **197 tests réussis en 4,95 s**, **95,47 %** de couverture et **69 fichiers** conformes au format Ruff. Aucune dépendance cassée ni erreur de syntaxe JavaScript détectée. Les sorties sont dans docs/mesures/tests_windows.txt et docs/mesures/evaluation_tp8.txt. Le ZIP contient les sources et les rapports. L’historique Git, l’environnement virtuel et les rapports HTML générés restent dans le dossier installé.
+Le dernier contrôle dans l’environnement réinstallé a donné **203 tests réussis en 8,61 s**, **95,69 %** de couverture et **72 fichiers** conformes au format Ruff. Aucune dépendance cassée ni erreur de syntaxe JavaScript détectée. Les sorties sont dans docs/mesures/tests_windows.txt et docs/mesures/evaluation_tp8.txt. Le ZIP contient les sources et les rapports. L’historique Git, l’environnement virtuel et les rapports HTML générés restent dans le dossier installé.
 
 ## À terminer avant une remise éventuelle
 
 - **Travail sans IA.** Les prédictions TP4 et TP5 sont restées vierges. Les mesures ont déjà été faites. Pour respecter la chronologie demandée, convenir avec l’enseignant d’une nouvelle série avant de formuler des prédictions. Le kata TDD CodePromo du TP6 et ses tests successifs restent à réaliser sans IA. La référence assistée par IA de la branche de revue est déclarée dans IA.md.
 - **Revue et attribution.** IA.md décrit la contribution de Codex, y compris le code produit au-delà des squelettes. Vérifier avec l’enseignant les parties recevables et être capable d’expliquer chaque changement. Le sprint, les décisions du Product Owner, les deux relectures et la rétrospective humaines ne sont pas validés.
 - **Revue et livraison.** La fusion directe dans `main` et les étiquettes Git ne valent pas approbation par des relecteurs humains. Les revues pédagogiques restent à mener.
-- **Options.** Le téléchargement Docker a échoué lors de la résolution DNS du serveur de distribution. Le serveur Windows natif a refusé de démarrer faute d’espace libre. SonarQube fonctionne donc dans Ubuntu WSL sur le même ordinateur. L’image Docker et le générateur Ollama réel restent non vérifiés.
+- **Démonstrations.** Le conteneur et le modèle local ont été testés. Le binôme doit encore présenter le produit et défendre ses choix. Les travaux postérieurs au tag v1.0.0 sont sur main. Les tags historiques restent inchangés.
 
 ## Résultats de qualité et redémarrage
 
-La première analyse SonarQube a repéré une comparaison ambiguë dans le test des numéros de commande. Après séparation des deux objets, le second passage a trouvé zéro anomalie, vulnérabilité ou défaut de maintenabilité. Le taux de duplication est de 0 % et la couverture affichée de 95,5 %. La synthèse graphique provient de l’API du serveur. Le fichier docs/qualite/sonarqube.json contient les mesures et les deux conditions de la Quality Gate.
+La première analyse SonarQube a repéré une comparaison ambiguë dans le test des numéros de commande. Après séparation des deux objets, le second passage a trouvé zéro anomalie, vulnérabilité ou défaut de maintenabilité. Le taux de duplication est de 0 % et la couverture affichée de 95,7 %. Le README contient deux captures du tableau local. Le fichier docs/qualite/sonarqube.json contient les mesures et les trois conditions de la Quality Gate.
 
 Le tableau de bord [SonarQube local](http://127.0.0.1:9002/dashboard?id=soukconnect) est accessible sur ce poste. Si le serveur est arrêté, lancer la commande ci-dessous dans une fenêtre PowerShell dédiée et laisser la fenêtre ouverte.
 

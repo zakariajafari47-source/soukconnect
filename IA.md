@@ -39,3 +39,12 @@ Le projet a ensuite été publié sur une branche de revue à la demande de l’
 | 25/12/2026 | 6 et 8 | Codex | Compléter les fonctions restantes | CodePromo, adaptation Strategy, formulaire et API | 14 tests fournis intégrés en bloc, sans prétendre à une séance TDD en binôme | 14 tests métier, 3 tests API et achat fictif à 304,82 DH |
 | 25/12/2026 | 6 | Codex et SonarQube | Analyser le dépôt localement | Community Build sous WSL, correction S5863 | Test rendu explicite, sans désactiver la règle | Quality Gate OK et 95,5 % de couverture |
 | 25/12/2026 | 7 et 8 | Codex | Montrer les résultats dans le dépôt existant | CI sur trois versions Python et rapport exporté | Aucune revue humaine ou fusion simulée | GitHub Actions et docs/qualite/sonarqube.json |
+
+
+## Vérifications complémentaires du 25 décembre 2026
+
+| Demande à Codex | Travail retenu | Limites et contrôle |
+|---|---|---|
+| Capturer les résultats SonarQube | Nouvelle analyse et deux captures du tableau de bord | 95,7 % sur le projet, 95,8 % sur le nouveau code. Les quatre alertes provoquées à titre pédagogique sont isolées du vrai projet. |
+| Tester Docker et Ollama | Image allégée, test de commande et comparaison de 15 questions avec qwen3.5:9b | Le repli automatique est désactivé dans la comparaison. Deux reformulations demandent une lecture critique. Voir docs/mesures/ollama.md. |
+| Préparer le travail en binôme | Grilles et rôles proposés | Les prédictions, la séance sans IA, les décisions et les avis restent à produire par les étudiants. |

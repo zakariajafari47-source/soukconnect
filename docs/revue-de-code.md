@@ -13,3 +13,18 @@ Cette revue automatisée ne vaut pas approbation par les deux relecteurs du TP7.
 ## Revue humaine en attente
 
 Pour chaque story, consigner les deux relecteurs, le lien de PR, les lignes examinées, les remarques, les corrections et la décision. Vérifier les cas aux limites du stock, les mots vides et les tests de non-régression. Aucune approbation humaine n’est déclarée.
+
+
+## Grille à dupliquer pour chaque PR
+
+Indiquer le lien, le commit relu, l’auteur, les deux relecteurs et la date réelle.
+
+| Critère | Question à examiner | Observation humaine et suite |
+|---|---|---|
+| Lisibilité | Les noms et les responsabilités sont-ils compréhensibles ? | À compléter |
+| Correction | Que se passe-t-il au seuil exact, ou si aucun mot ne reste ? | À compléter |
+| Conception | La modification préserve-t-elle les contrats des autres composants ? | À compléter |
+| Sécurité | Des données personnelles ou des secrets apparaissent-ils dans les résultats ? | À compléter |
+| Tests | Chaque scénario est-il vérifié, échec compris ? | À compléter |
+
+Conclure par une décision motivée, la correction effectuée et le lien du nouveau commit. Comparer les avis humains à la revue IA et expliquer les suggestions retenues ou rejetées.

@@ -3,9 +3,13 @@
 Plateforme SaaS de vente en ligne pour les coopératives d'artisans marocains.
 Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA, Settat).
 
-[![Rapport SonarQube du projet](docs/qualite/sonarqube.svg)](docs/qualite/sonarqube.md)
+[![SonarQube · Quality Gate réussie](docs/qualite/sonarqube-gate.jpg)](docs/qualite/sonarqube.md)
 
-**197 tests réussis** sur le poste. [GitHub Actions](https://github.com/zakariajafari47-source/soukconnect/actions/runs/51836935898) a validé Python 3.12, 3.14 et 3.15. Consulter le [rapport SonarQube](docs/qualite/sonarqube.md), le [compte rendu](DOCUMENTATION.md) et le [journal IA](IA.md).
+[![Sécurité, fiabilité et maintenabilité A · couverture 95,7 %](docs/qualite/sonarqube-mesures.jpg)](docs/qualite/sonarqube.md)
+
+**203 tests réussis** sur le poste. [GitHub Actions](https://github.com/zakariajafari47-source/soukconnect/actions/runs/51839912135) a validé Python 3.12, 3.14 et 3.15. Consulter le [rapport SonarQube](docs/qualite/sonarqube.md), le [compte rendu](DOCUMENTATION.md) et le [journal IA](IA.md).
+
+[Essais Docker et Ollama](docs/essais-tp8.md) · [Actions du binôme](docs/a-terminer.md) · [Comparaison des réponses](docs/mesures/ollama.md)
 
 ## Essai rapide
 

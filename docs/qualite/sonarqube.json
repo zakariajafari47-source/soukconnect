@@ -1,13 +1,20 @@
 {
   "project": "soukconnect",
   "version": "26.12.0.136340",
-  "revision": "06287458bbf4bdcbc006ba6b3b87b189987fc80c",
-  "analysis": "e162b141-4f20-4918-b1cc-a1e14a69e8f5",
-  "timestamp": "2026-12-25T19:31:57+00:00",
+  "revision": "4d75fdbb05954b04eef61452b0e9a739d8d022dc",
+  "analysis": "37807624-dd3b-4100-a8d7-90019380083d",
+  "timestamp": "2026-12-25T19:53:58+00:00",
   "qualityGate": "Sonar way",
   "result": {
     "status": "OK",
     "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "errorThreshold": "80",
+        "actualValue": "95.8"
+      },
       {
         "status": "OK",
         "metricKey": "new_duplicated_lines_density",
@@ -26,24 +33,25 @@
     "ignoredConditions": false,
     "period": {
       "mode": "PREVIOUS_VERSION",
-      "date": "2026-12-25T19:30:50+00:00"
+      "date": "2026-12-25T19:31:57+00:00",
+      "parameter": "0.1.0"
     },
     "caycStatus": "compliant"
   },
   "metrics": {
     "bugs": "0",
-    "uncovered_lines": "48",
     "violations": "0",
-    "sqale_rating": "1.0",
-    "coverage": "95.5",
-    "duplicated_lines_density": "0.0",
-    "lines_to_cover": "1422",
-    "security_hotspots": "0",
-    "code_smells": "0",
-    "vulnerabilities": "0",
-    "security_rating": "1.0",
     "alert_status": "OK",
-    "ncloc": "1659",
-    "reliability_rating": "1.0"
+    "duplicated_lines_density": "0.0",
+    "ncloc": "1671",
+    "uncovered_lines": "45",
+    "reliability_rating": "1.0",
+    "security_rating": "1.0",
+    "code_smells": "0",
+    "sqale_rating": "1.0",
+    "coverage": "95.7",
+    "vulnerabilities": "0",
+    "security_hotspots": "0",
+    "lines_to_cover": "1434"
   }
 }

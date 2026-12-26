@@ -1,0 +1,196 @@
+[
+  {
+    "question": "Combien de jours pour recevoir mon colis ?",
+    "source": "livraison.md › Délais de livraison",
+    "modele": "qwen3.5:9b",
+    "extractif_ms": 0.181,
+    "ollama_ms": 74335.2,
+    "sources": [
+      "livraison.md › Délais de livraison",
+      "retours.md › Retourner un article",
+      "livraison.md › Suivi du colis"
+    ],
+    "extrait": "Quand vais-je recevoir mon colis ? Les produits en stock sont expédiés sous 24 heures ouvrées et livrés en 3 jours en moyenne partout au Maroc. Les produits sur mesure, comme les tapis aux dimensions du client, sont fabriqués à la commande : comptez le délai de fabrication indiqué sur la fiche, puis 3 jours de transport.",
+    "reponse": "Les produits en stock sont livrés en moyenne en 3 jours après l'expédition. Pour les articles sur mesure, ajoutez le délai de fabrication indiqué sur la fiche à ces 3 jours de transport. Vous recevrez un numéro de suivi par e-mail dès l'expédition pour suivre votre colis."
+  },
+  {
+    "question": "La livraison est-elle gratuite ?",
+    "source": "livraison.md › Frais de livraison",
+    "modele": "qwen3.5:9b",
+    "extractif_ms": 0.189,
+    "ollama_ms": 49946.3,
+    "sources": [
+      "livraison.md › Frais de livraison",
+      "livraison.md › Livraison à l'étranger",
+      "paiement.md › Moyens de paiement acceptés"
+    ],
+    "extrait": "La livraison coûte 35 DH par commande. Elle est offerte au-delà de 500 DH d'achat. Les ateliers en ligne et les guides numériques ne sont pas expédiés : aucun frais de livraison ne s'applique.",
+    "reponse": "Oui, la livraison est offerte pour les commandes dépassant 500 DH d'achat. Elle coûte 35 DH par commande dans le cas contraire. Les ateliers en ligne et les guides numériques ne sont pas expédiés, donc aucun frais de livraison ne s'applique à ces produits."
+  },
+  {
+    "question": "Comment suivre mon colis ?",
+    "source": "livraison.md › Suivi du colis",
+    "modele": "qwen3.5:9b",
+    "extractif_ms": 0.168,
+    "ollama_ms": 30285.2,
+    "sources": [
+      "livraison.md › Suivi du colis"
+    ],
+    "extrait": "Dès l'expédition, vous recevez par e-mail un numéro de suivi du transporteur. Vous pouvez aussi suivre votre colis depuis la page « Mes commandes », avec le numéro de commande au format SC-1234.",
+    "reponse": "Vous recevez un numéro de suivi par e-mail dès l'expédition. Vous pouvez également consulter votre colis sur la page « Mes commandes » en utilisant le numéro de commande au format SC-1234."
+  },
+  {
+    "question": "Livrez-vous à l'étranger ?",
+    "source": "livraison.md › Livraison à l'étranger",
+    "modele": "qwen3.5:9b",
+    "extractif_ms": 0.171,
+    "ollama_ms": 24083.8,
+    "sources": [
+      "livraison.md › Livraison à l'étranger"
+    ],
+    "extrait": "Pour le moment, SoukConnect livre uniquement au Maroc. La livraison vers l'Europe est prévue pour une prochaine version.",
+    "reponse": "Non, pour le moment SoukConnect livre uniquement au Maroc. La livraison vers l'Europe est prévue pour une prochaine version. Je ne peux pas confirmer de livraisons dans d'autres pays en dehors de ces informations."
+  },
+  {
+    "question": "Puis-je retourner un tapis sur mesure ?",
+    "source": "retours.md › Articles qui ne peuvent pas être retournés",
+    "modele": "qwen3.5:9b",
+    "extractif_ms": 0.18,
+    "ollama_ms": 43372.3,
+    "sources": [
+      "retours.md › Articles qui ne peuvent pas être retournés",
+      "retours.md › Retourner un article",
+      "livraison.md › Délais de livraison"
+    ],
+    "extrait": "Peut-on retourner une création personnalisée ? Les produits sur mesure, comme un tapis tissé aux dimensions demandées, ne sont ni repris ni échangés. Les produits cosmétiques ouverts, comme une huile d'argan dont le flacon a été entamé, ne peuvent pas être retournés pour des raisons d'hygiène.",
+    "reponse": "Non, vous ne pouvez pas retourner une création personnalisée comme un tapis tissé aux dimensions demandées. Ces produits sur mesure ne sont ni repris ni échangés selon notre politique de retour. Seuls les articles non utilisés et dans leur emballage d'origine peuvent être retournés sous 7 jours après réception."
+  },
+  {
+    "question": "Combien de jours ai-je pour renvoyer un article ?",
+    "source": "retours.md › Retourner un article",
+    "modele": "qwen3.5:9b",
+    "extractif_ms": 0.169,
+    "ollama_ms": 48529.8,
+    "sources": [
+      "retours.md › Retourner un article",
+      "retours.md › Article abîmé à la réception",
+      "livraison.md › Délais de livraison"
+    ],
+    "extrait": "Vous disposez de 7 jours après la réception pour retourner un article qui ne vous convient pas. Il doit être renvoyé dans son emballage d'origine, non utilisé. Signalez le retour depuis la page « Mes commandes » avant de renvoyer le colis.",
+    "reponse": "Vous disposez de 7 jours après la réception pour retourner un article qui ne vous convient pas. Ce délai s'applique uniquement si l'article est renvoyé dans son emballage d'origine et non utilisé. N'oubliez pas de signaler le retour depuis la page « Mes commandes » avant d'envoyer le colis."
+  },
+  {
+    "question": "Quel est le délai de remboursement ?",
+    "source": "retours.md › Remboursement",
+    "modele": "qwen3.5:9b",
+    "extractif_ms": 0.168,
+    "ollama_ms": 33348.8,
+    "sources": [
+      "retours.md › Remboursement",
+      "livraison.md › Délais de livraison"
+    ],
+    "extrait": "Le remboursement est effectué sous 10 jours après la réception du retour par la coopérative, sur le moyen de paiement utilisé. Pour un paiement à la livraison, le remboursement se fait par virement bancaire.",
+    "reponse": "Le remboursement est effectué sous 10 jours après la réception du retour par la coopérative. Pour les paiements à la livraison, il se fait par virement bancaire. Ce délai s'applique sur le moyen de paiement utilisé initialement."
+  },
+  {
+    "question": "Mon tajine est arrivé cassé, que faire ?",
+    "source": "retours.md › Article abîmé à la réception",
+    "modele": "qwen3.5:9b",
+    "extractif_ms": 0.163,
+    "ollama_ms": 25436.8,
+    "sources": [
+      "retours.md › Article abîmé à la réception"
+    ],
+    "extrait": "Si un article arrive cassé ou abîmé, par exemple un tajine fêlé, prenez une photo et signalez-le sous 48 heures : la coopérative le remplace sans frais.",
+    "reponse": "Prenez une photo de votre tajine fêlé et signalez-le immédiatement. Vous devez effectuer cette démarche sous 48 heures après la réception. La coopérative vous remplace alors l'article sans frais."
+  },
+  {
+    "question": "Puis-je payer en espèces à la livraison ?",
+    "source": "paiement.md › Moyens de paiement acceptés",
+    "modele": "qwen3.5:9b",
+    "extractif_ms": 0.173,
+    "ollama_ms": 55496.9,
+    "sources": [
+      "paiement.md › Moyens de paiement acceptés",
+      "livraison.md › Frais de livraison",
+      "livraison.md › Livraison à l'étranger"
+    ],
+    "extrait": "Vous pouvez payer par carte bancaire, par virement bancaire, par paiement mobile ou en espèces à la livraison. Le paiement à la livraison est limité aux commandes de 3 000 DH maximum.",
+    "reponse": "Oui, vous pouvez payer en espèces à la livraison selon les modalités de paiement disponibles sur SoukConnect. Cependant, cette option est limitée aux commandes d'un montant maximum de 3 000 DH. Veuillez noter que le frais de livraison s'applique sauf si votre commande dépasse 500 DH ou concerne des produits numériques."
+  },
+  {
+    "question": "Mon numéro de carte est-il conservé ?",
+    "source": "paiement.md › Sécurité du paiement par carte",
+    "modele": "qwen3.5:9b",
+    "extractif_ms": 0.176,
+    "ollama_ms": 27062.1,
+    "sources": [
+      "paiement.md › Sécurité du paiement par carte",
+      "livraison.md › Suivi du colis"
+    ],
+    "extrait": "Le numéro de votre carte n'est jamais conservé par SoukConnect : seule la banque le traite. Seuls les quatre derniers chiffres apparaissent sur votre reçu.",
+    "reponse": "Non, votre numéro de carte n'est jamais conservé par SoukConnect. Seule la banque traite ces informations et seuls les quatre derniers chiffres apparaissent sur votre reçu."
+  },
+  {
+    "question": "Quelle référence indiquer sur mon virement ?",
+    "source": "paiement.md › Paiement par virement",
+    "modele": "qwen3.5:9b",
+    "extractif_ms": 0.202,
+    "ollama_ms": 37463.1,
+    "sources": [
+      "paiement.md › Paiement par virement"
+    ],
+    "extrait": "Après la commande, vous recevez une référence de virement au format VIR-000123. Indiquez-la dans le libellé du virement : la commande est confirmée dès réception des fonds.",
+    "reponse": "Après la commande, vous recevez une référence de virement au format VIR-000123. Indiquez cette référence dans le libellé du virement pour confirmer votre commande dès réception des fonds."
+  },
+  {
+    "question": "Comment utiliser un code promo ?",
+    "source": "paiement.md › Codes promo",
+    "modele": "qwen3.5:9b",
+    "extractif_ms": 0.171,
+    "ollama_ms": 32922.3,
+    "sources": [
+      "paiement.md › Codes promo"
+    ],
+    "extrait": "Dans le panier, saisissez BIENVENUE pour 10 % de remise ou GRANDPANIER pour 20 % dès 500 DH d'achat. La livraison est calculée après remise. Chaque code a une date d'expiration et parfois un montant minimum d'achat. Un seul code par commande.",
+    "reponse": "Dans le panier, saisissez BIENVENUE pour obtenir 10 % de remise ou GRANDPANIER pour 20 % dès 500 DH d'achat. La livraison est calculée après l'application de la remise et chaque code a une date d'expiration. Un seul code peut être utilisé par commande."
+  },
+  {
+    "question": "Quelle commission prend la plateforme ?",
+    "source": "cooperatives.md › Commerce équitable",
+    "modele": "qwen3.5:9b",
+    "extractif_ms": 0.17,
+    "ollama_ms": 23964.0,
+    "sources": [
+      "cooperatives.md › Commerce équitable"
+    ],
+    "extrait": "Le prix affiché revient à la coopérative, après une commission de plateforme de 8 %. Les artisanes et les artisans fixent eux-mêmes leurs prix.",
+    "reponse": "La plateforme SoukConnect applique une commission de 8 % sur le prix affiché. Ce montant revient ensuite à la coopérative concernée. Les artisans et artisanes fixent eux-mêmes leurs prix avant cette prise en compte."
+  },
+  {
+    "question": "Comment contacter une coopérative ?",
+    "source": "cooperatives.md › Contacter une coopérative",
+    "modele": "qwen3.5:9b",
+    "extractif_ms": 0.175,
+    "ollama_ms": 30205.2,
+    "sources": [
+      "cooperatives.md › Contacter une coopérative",
+      "cooperatives.md › Qui vend sur SoukConnect ?"
+    ],
+    "extrait": "Chaque fiche produit propose un bouton « Contacter la coopérative ». Pour une question sur une commande, indiquez toujours votre numéro de commande.",
+    "reponse": "Pour chaque produit, vous pouvez cliquer sur le bouton « Contacter la coopérative » présent sur sa fiche. Si votre question concerne une commande spécifique, n'oubliez pas d'indiquer toujours votre numéro de commande. Chaque coopérative gère elle-même ses propres contacts et stocks."
+  },
+  {
+    "question": "Puis-je retourner une création personnalisée ?",
+    "source": "retours.md › Articles qui ne peuvent pas être retournés",
+    "modele": "qwen3.5:9b",
+    "extractif_ms": 0.217,
+    "ollama_ms": 37475.9,
+    "sources": [
+      "retours.md › Articles qui ne peuvent pas être retournés",
+      "retours.md › Retourner un article"
+    ],
+    "extrait": "Peut-on retourner une création personnalisée ? Les produits sur mesure, comme un tapis tissé aux dimensions demandées, ne sont ni repris ni échangés. Les produits cosmétiques ouverts, comme une huile d'argan dont le flacon a été entamé, ne peuvent pas être retournés pour des raisons d'hygiène.",
+    "reponse": "Non, les créations personnalisées ne sont ni reprises ni échangées selon notre politique. Cela s'applique également aux produits cosmétiques ouverts pour des raisons d'hygiène. Vous disposez de 7 jours pour retourner uniquement les articles non utilisés et dans leur emballage d'origine."
+  }
+]
